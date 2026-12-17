@@ -119,6 +119,7 @@
           <div class="admin-fields"><label>Category<select id="projectType" required><option>Videography</option><option>Photography</option><option>Video Editing</option><option>Motion Graphics</option></select></label><label>Year<input id="projectYear" maxlength="4" value="2026" required></label></div>
           <label>Cover image<input id="projectImage" type="file" accept="image/*"><small>Choose an image for the project card. When editing, leave blank to keep the current image.</small></label>
           <label>Video URL (optional)<input id="projectVideo" type="url" placeholder="YouTube, Vimeo or direct MP4 URL"></label>
+          <label>Upload MP4 video (optional)<input id="projectVideoFile" type="file" accept="video/mp4,.mp4"><small>Choose an MP4 file to upload directly. If selected, it will be used instead of the Video URL above.</small></label>
           <div class="admin-actions"><button class="admin-submit" type="submit" id="saveProject">Save project</button><button class="admin-logout" type="button" id="cancelEdit">Clear form</button></div>
           <p class="admin-status" id="saveStatus" role="status"></p>
         </form>
@@ -223,10 +224,10 @@
     }
     document.getElementById("projectForm").addEventListener("submit",async e=>{
       e.preventDefault();if(!supabaseClient)return;
-      const id=document.getElementById("projectId").value;const file=document.getElementById("projectImage").files[0];let imageUrl=editingImageUrl;
+      const id=document.getElementById("projectId").value;const file=document.getElementById("projectImage").files[0];const videoFile=document.getElementById("projectVideoFile").files[0];let imageUrl=editingImageUrl;let videoUrl=document.getElementById("projectVideo").value.trim();
       if(file){if(!file.type.startsWith("image/")){setStatus(saveStatus,"Please choose an image file.",true);return}setStatus(saveStatus,"Uploading cover image…");const ext=(file.name.split(".").pop()||"jpg").replace(/[^a-z0-9]/gi,"").toLowerCase()||"jpg";const path=`${crypto.randomUUID()}.${ext}`;const {error:upErr}=await supabaseClient.storage.from("portfolio-media").upload(path,file,{cacheControl:"3600",upsert:false});if(upErr){setStatus(saveStatus,upErr.message,true);return}imageUrl=supabaseClient.storage.from("portfolio-media").getPublicUrl(path).data.publicUrl}
       if(!imageUrl){setStatus(saveStatus,"Please select a cover image.",true);return}
-      const payload={title:document.getElementById("projectTitle").value.trim(),type:document.getElementById("projectType").value,year:document.getElementById("projectYear").value.trim(),image_url:imageUrl,video_url:document.getElementById("projectVideo").value.trim()||null};
+      if(videoFile){if(videoFile.type!=="video/mp4"&&!videoFile.name.toLowerCase().endsWith(".mp4")){setStatus(saveStatus,"Please choose an MP4 video file.",true);return}setStatus(saveStatus,"Uploading MP4 video…");const videoPath=`videos/${crypto.randomUUID()}.mp4`;const {error:videoErr}=await supabaseClient.storage.from("portfolio-media").upload(videoPath,videoFile,{cacheControl:"3600",upsert:false,contentType:"video/mp4"});if(videoErr){setStatus(saveStatus,"MP4 upload failed: "+videoErr.message+" — check the portfolio-media bucket file size and allowed MIME types.",true);return}videoUrl=supabaseClient.storage.from("portfolio-media").getPublicUrl(videoPath).data.publicUrl}const payload={title:document.getElementById("projectTitle").value.trim(),type:document.getElementById("projectType").value,year:document.getElementById("projectYear").value.trim(),image_url:imageUrl,video_url:videoUrl||null};
       setStatus(saveStatus,"Saving project…");let result=id?await supabaseClient.from("portfolio_projects").update(payload).eq("id",id):await supabaseClient.from("portfolio_projects").insert(payload);
       if(result.error){setStatus(saveStatus,result.error.message,true);return}
       clearProjectForm();await loadProjects();setStatus(saveStatus,id?"Project updated successfully.":"Project added successfully.");
