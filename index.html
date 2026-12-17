@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f7f5">
+  <meta name="description" content="WHITE GRAPHICS PORTFOLIO — Videography, photography, video editing and motion design.">
+  <title>WHITE GRAPHICS — Creative Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#f7f7f5;--ink:#171817;--muted:#777a76;--line:rgba(20,25,20,.10);--glass:rgba(255,255,255,.58);--shadow:0 18px 55px rgba(25,35,25,.09);--blue:#229bd1}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif;overflow-x:hidden}
+    a{color:inherit;text-decoration:none} button{font:inherit}
+    .grain{position:fixed;inset:0;pointer-events:none;opacity:.12;z-index:20;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E")}
+    .orb{position:absolute;width:440px;height:440px;border-radius:50%;filter:blur(75px);opacity:.28;pointer-events:none;background:radial-gradient(circle,#d9e7df,transparent 68%);animation:float 12s ease-in-out infinite alternate}
+    .orb.one{top:60px;right:-170px}.orb.two{top:850px;left:-240px;background:radial-gradient(circle,#e8e2d6,transparent 68%);animation-delay:-5s}
+    @keyframes float{to{transform:translate3d(-35px,45px,0) scale(1.12)}}
+    .wrap{width:min(1160px,calc(100% - 48px));margin:auto;position:relative}
+    .nav{position:fixed;z-index:30;top:18px;left:50%;transform:translateX(-50%);width:min(1120px,calc(100% - 32px));display:flex;align-items:center;justify-content:space-between;padding:11px 14px 11px 20px;border:1px solid rgba(255,255,255,.9);border-radius:18px;background:rgba(255,255,255,.58);backdrop-filter:blur(22px) saturate(165%);-webkit-backdrop-filter:blur(22px) saturate(165%);box-shadow:0 8px 30px rgba(20,30,20,.07)}
+    .logo{display:flex;align-items:center;min-width:0}.logo img{display:block;width:170px;max-height:48px;object-fit:contain;object-position:left center}.logo span{font-family:Manrope,sans-serif;font-size:13px;font-weight:800;letter-spacing:.16em}.navlinks{display:flex;gap:26px;font-size:12px;color:#5d625d}.navlinks a{transition:color .25s}.navlinks a:hover{color:#111}
+    .nav-cta{font-size:12px;font-weight:700;padding:11px 16px;border-radius:12px;background:#171817;color:white}
+    .hero{min-height:780px;padding:190px 0 100px;display:flex;flex-direction:column;justify-content:center}
+    .eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px}.dot{width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 5px rgba(34,155,209,.14)}
+    h1{font-family:Manrope,sans-serif;font-size:clamp(54px,10vw,130px);line-height:.92;letter-spacing:-.085em;margin:28px 0 26px;font-weight:700;max-width:1050px}
+    h1 span{color:var(--blue)}.hero-bottom{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-top:28px}.intro{font-size:16px;line-height:1.7;color:#666d66;max-width:440px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap}.pill{display:inline-flex;align-items:center;gap:10px;padding:14px 18px;border-radius:14px;border:1px solid var(--line);font-size:12px;font-weight:700;transition:.3s}.pill.dark{background:#171817;color:white;border-color:#171817}.pill:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+    .scroll-note{position:absolute;bottom:36px;left:0;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#929792}
+    .hero-mark{position:absolute;right:3%;top:37%;width:150px;height:150px;border-radius:50%;border:1px solid rgba(20,25,20,.09);display:grid;place-items:center;color:#9ca39c;font-size:10px;letter-spacing:.16em;animation:spin 24s linear infinite}
+    .hero-mark:before{content:"";position:absolute;inset:12px;border:1px dashed rgba(20,25,20,.16);border-radius:50%}@keyframes spin{to{transform:rotate(360deg)}}
+    section{padding:95px 0}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:32px;gap:20px}.kicker{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#929792}.section-title{font-family:Manrope,sans-serif;font-size:clamp(34px,5vw,58px);letter-spacing:-.065em;margin:10px 0 0}.section-desc{max-width:300px;color:#777d77;font-size:13px;line-height:1.7}
+    .filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px}.filter{border:1px solid var(--line);background:transparent;padding:9px 14px;border-radius:99px;font-size:11px;color:#707670;cursor:pointer;transition:.25s}.filter.active,.filter:hover{background:#171817;color:white;border-color:#171817}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}.project{grid-column:span 6;cursor:pointer;min-width:0}.project:nth-child(3n+2){grid-column:span 5}.project:nth-child(3n+1){grid-column:span 7}
+    .thumb{position:relative;overflow:hidden;border-radius:19px;background:#e6e8e4;aspect-ratio:16/10;box-shadow:0 5px 25px rgba(20,30,20,.04)}.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}.project:hover .thumb img{transform:scale(1.055)}
+    .thumb:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.24));opacity:.6}.play{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.72);backdrop-filter:blur(15px);border:1px solid rgba(255,255,255,.8);font-size:16px;transition:.3s}.project:hover .play{transform:translate(-50%,-50%) scale(1.12)}
+    .project-meta{display:flex;justify-content:space-between;gap:12px;padding:14px 2px 0}.project-name{font-weight:700;font-size:14px}.project-type{font-size:11px;color:#858b85;margin-top:5px}.project-year{font-size:11px;color:#969c96}
+    .services{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.service{padding:24px 20px;border:1px solid rgba(30,40,30,.09);border-radius:18px;background:rgba(255,255,255,.46);backdrop-filter:blur(14px);min-height:170px;transition:.35s}.service:hover{transform:translateY(-6px);background:rgba(255,255,255,.85);box-shadow:var(--shadow)}.service-num{font-size:10px;color:#9aa19a}.service h3{font-family:Manrope,sans-serif;font-size:18px;letter-spacing:-.04em;margin:35px 0 8px}.service p{font-size:11px;color:#858b85;line-height:1.6;margin:0}
+    .about-card{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:42px;border-radius:25px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.9);box-shadow:var(--shadow);backdrop-filter:blur(18px)}.about-card h2{font:700 clamp(32px,4vw,52px)/1.05 Manrope,sans-serif;letter-spacing:-.07em;margin:12px 0 20px}.about-card p{color:#747b74;font-size:14px;line-height:1.8}.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.skill{font-size:10px;padding:9px 12px;border:1px solid var(--line);border-radius:99px;color:#626962}.about-side{border-left:1px solid var(--line);padding-left:34px}.stat{padding:17px 0;border-bottom:1px solid var(--line)}.stat strong{font:700 26px Manrope,sans-serif;letter-spacing:-.05em}.stat span{display:block;font-size:11px;color:#8a908a;margin-top:5px}
+    .contact{padding:70px 0 90px}.contact-box{border-radius:25px;padding:clamp(28px,6vw,70px);background:#171817;color:white;position:relative;overflow:hidden}.contact-box:after{content:"";position:absolute;width:400px;height:400px;right:-120px;top:-230px;border-radius:50%;background:radial-gradient(circle,rgba(174,207,184,.32),transparent 68%)}.contact-box h2{font:700 clamp(40px,7vw,82px)/.98 Manrope,sans-serif;letter-spacing:-.08em;margin:18px 0 25px;max-width:750px;position:relative;z-index:1}.contact-box p{color:#b5bcb5;font-size:14px;position:relative;z-index:1}.contact-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px;position:relative;z-index:1}.contact-links a{padding:13px 17px;border-radius:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);font-size:12px}
+    footer{padding:22px 0 35px;display:flex;justify-content:space-between;gap:15px;color:#969c96;font-size:10px;letter-spacing:.08em}
+    .modal{position:fixed;inset:0;z-index:60;background:rgba(15,18,15,.82);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:24px}.modal.open{display:flex}.modal-inner{width:min(1000px,100%);position:relative}.modal-content{width:100%;aspect-ratio:16/9;background:#050505;border-radius:16px;overflow:hidden}.modal-content iframe,.modal-content video{width:100%;height:100%;border:0}.close{position:absolute;right:0;top:-48px;color:white;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:50%;width:36px;height:36px;cursor:pointer}
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.reveal.visible{opacity:1;transform:translateY(0)}
+
+    .nav-cta{cursor:pointer}.admin-backdrop{position:fixed;inset:0;z-index:80;background:rgba(10,15,12,.68);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:18px}.admin-backdrop.open{display:flex}.admin-panel{width:min(620px,100%);max-height:92vh;overflow:auto;position:relative;background:rgba(250,252,249,.96);border:1px solid white;border-radius:22px;padding:30px;box-shadow:0 25px 90px #0003}.admin-panel h2{font:800 30px Manrope,sans-serif;letter-spacing:-.06em;margin:9px 0 20px}.admin-close{position:absolute;right:16px;top:13px;border:0;background:#e9eee9;border-radius:50%;width:36px;height:36px;font-size:23px;cursor:pointer}.admin-help{font-size:12px;color:#737b73;line-height:1.6}.admin-form{display:grid;gap:13px}.admin-form label{display:grid;gap:7px;font-size:11px;font-weight:700;color:#555e55}.admin-form input,.admin-form select{width:100%;padding:12px;border:1px solid #dce3dc;border-radius:10px;background:#fff;color:#171817;font:13px "DM Sans",sans-serif}.admin-form input[type=file]{font-size:11px}.admin-form small{font-weight:400;color:#899089}.admin-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.admin-submit,.admin-logout{border:0;border-radius:11px;padding:12px 16px;font-size:12px;font-weight:700;cursor:pointer}.admin-submit{background:#171817;color:#fff}.admin-logout{background:#e9eee9;color:#303830}.admin-topline,.admin-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.admin-status{min-height:16px;margin:0;color:#39734a;font-size:11px}.admin-list-head{font-size:10px;letter-spacing:.18em;color:#7c857c;margin:25px 0 10px}.admin-project-list{display:grid;gap:8px}.admin-project-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px;border:1px solid #e2e8e2;border-radius:12px;background:#fff}.admin-project-row strong{font-size:12px}.admin-project-row small{display:block;color:#879087;font-size:10px;margin-top:4px}.admin-project-row button{border:0;border-radius:8px;padding:8px 10px;font-size:10px;font-weight:700;cursor:pointer;background:#edf1ed}.admin-project-row button.delete{background:#fff0ee;color:#a23d31}.project-empty{grid-column:1/-1;color:#7d857d;padding:35px 0;font-size:13px}
+    @media(max-width:760px){.wrap{width:min(100% - 32px,560px)}.nav{top:10px;padding:10px 12px}.logo img{width:140px;max-height:40px}.navlinks{display:none}.hero{min-height:720px;padding-top:160px}.hero-mark{width:95px;height:95px;right:2%;top:26%;font-size:7px}.hero-bottom{align-items:start;flex-direction:column}.scroll-note{bottom:20px}.section-head{align-items:start;flex-direction:column}.project,.project:nth-child(3n+1),.project:nth-child(3n+2){grid-column:span 12}.services{grid-template-columns:repeat(2,1fr)}.about-card{grid-template-columns:1fr;padding:26px;gap:22px}.about-side{border-left:0;border-top:1px solid var(--line);padding:14px 0 0}.contact{padding:55px 0}.contact-box{border-radius:20px}footer{flex-direction:column}}
+    @media(max-width:420px){h1{font-size:54px}.services{grid-template-columns:1fr 1fr}.service{padding:17px 14px;min-height:155px}.service h3{font-size:16px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <div class="grain"></div><div class="orb one"></div><div class="orb two"></div>
+  <nav class="nav">
+    <a class="logo" href="#home" aria-label="White Graphics home"><img src="assets/white-graphics-logo.webp" alt="White Graphics logo"></a>
+    <div class="navlinks"><a href="#work">WORK</a><a href="#services">SERVICES</a><a href="#about">ABOUT</a></div>
+    <div style="display:flex;align-items:center;gap:9px"><button class="nav-cta" id="adminOpen" type="button" style="border:0;cursor:pointer">OWNER LOGIN</button><a class="nav-cta" href="#contact">LET'S TALK ↗</a></div>
+  </nav>
+
+  <main>
+    <header class="hero wrap" id="home">
+      <div class="eyebrow reveal"><span class="dot"></span> INDEPENDENT CREATIVE PORTFOLIO</div>
+      <h1 class="reveal">WHITE<br><span>GRAPHICS</span><br>PORTFOLIO.</h1>
+      <div class="hero-bottom reveal">
+        <p class="intro">Creating visuals that make people pause. Videography, photography, editing and motion design — crafted with purpose.</p>
+        <div class="hero-actions"><a class="pill dark" href="#work">EXPLORE MY WORK ↘</a><a class="pill" href="#contact">GET IN TOUCH ↗</a></div>
+      </div>
+      <div class="hero-mark" aria-hidden="true">VISUAL STORYTELLER</div>
+      <div class="scroll-note">SCROLL TO EXPLORE ↓</div>
+    </header>
+
+    <section class="wrap" id="work">
+      <div class="section-head reveal"><div><div class="kicker">01 / SELECTED PROJECTS</div><h2 class="section-title">A few things I've made.</h2></div><p class="section-desc">A selection of films, photographs and visual experiments. More work will be added over time.</p></div>
+      <div class="filters reveal" id="filters">
+        <button class="filter active" data-filter="All">All work</button><button class="filter" data-filter="Videography">Videography</button><button class="filter" data-filter="Photography">Photography</button><button class="filter" data-filter="Video Editing">Video editing</button><button class="filter" data-filter="Motion Graphics">Motion graphics</button>
+      </div>
+      <div class="grid" id="projectGrid"></div>
+    </section>
+
+    <section class="wrap" id="services">
+      <div class="section-head reveal"><div><div class="kicker">02 / WHAT I DO</div><h2 class="section-title">Creative, from frame to finish.</h2></div><p class="section-desc">One creative eye across the full visual process — from the first idea to the final export.</p></div>
+      <div class="services">
+        <article class="service reveal"><div class="service-num">01 — FILM</div><h3>Videography</h3><p>Brand films, events, reels and cinematic storytelling.</p></article>
+        <article class="service reveal"><div class="service-num">02 — STILL</div><h3>Photography</h3><p>Portraits, products, lifestyle and visual campaigns.</p></article>
+        <article class="service reveal"><div class="service-num">03 — POST</div><h3>Video Editing</h3><p>Editing, colour, sound and polished final delivery.</p></article>
+        <article class="service reveal"><div class="service-num">04 — MOTION</div><h3>Motion Graphics</h3><p>Animated titles, graphic elements and visual identity.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap" id="about">
+      <div class="about-card reveal">
+        <div><div class="kicker">03 / A LITTLE ABOUT ME</div><h2>Visuals with a point of view.</h2><p>I'm a visual creative working across photography, videography, video editing and motion design. I enjoy shaping ideas into clear, engaging visual stories — with attention to detail at every stage.</p><p>This portfolio is a growing collection of selected work and creative experiments.</p><div class="skills"><span class="skill">Premiere Pro</span><span class="skill">After Effects</span><span class="skill">Photoshop</span><span class="skill">Illustrator</span></div></div>
+        <div class="about-side"><div class="stat"><strong>01</strong><span>STORY FIRST — Every frame has a purpose.</span></div><div class="stat"><strong>02</strong><span>DETAIL DRIVEN — Thoughtful craft, from shoot to edit.</span></div><div class="stat"><strong>03</strong><span>ALWAYS CREATING — Exploring new ways to tell stories.</span></div></div>
+      </div>
+    </section>
+
+    <section class="wrap contact" id="contact">
+      <div class="contact-box reveal"><div class="kicker" style="color:#aab5ab">04 / HAVE A PROJECT IN MIND?</div><h2>Let's make<br>something memorable.</h2><p>For collaborations, projects and creative enquiries, get in touch.<br><span style="display:inline-block;margin-top:10px;color:#d2d8d2">Dammam, KSA 32241 · +966 575620715</span></p><div class="contact-links"><a href="mailto:noushad@thewhitegraphics.com">EMAIL ↗</a><a href="https://www.instagram.com/white.graphics?fqnt=MWlyYWg2ejZyODgwYQ==" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a><a href="https://wa.me/966575620715" target="_blank" rel="noopener noreferrer">WHATSAPP ↗</a></div></div>
+    </section>
+  </main>
+  <footer class="wrap"><span>© <span id="year"></span> WHITE GRAPHICS PORTFOLIO</span><span>MADE WITH CREATIVE INTENT · BACK TO TOP ↑</span></footer>
+
+  <div class="admin-backdrop" id="adminBackdrop" aria-hidden="true">
+    <section class="admin-panel" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+      <button class="admin-close" id="adminClose" type="button" aria-label="Close">×</button>
+      <div class="kicker">PRIVATE OWNER AREA</div><h2 id="adminTitle">Portfolio manager</h2>
+      <div id="authArea">
+        <p class="admin-help">Sign in with the owner email and password you created in Supabase Authentication.</p>
+        <form id="loginForm" class="admin-form">
+          <label>Email<input id="loginEmail" type="email" autocomplete="username" required></label>
+          <label>Password<input id="loginPassword" type="password" autocomplete="current-password" required></label>
+          <button class="admin-submit" type="submit">Sign in securely →</button>
+          <p class="admin-status" id="loginStatus" role="status"></p>
+        </form>
+      </div>
+      <div id="managerArea" hidden>
+        <div class="admin-topline"><p class="admin-help">Signed in as <strong id="ownerEmail"></strong></p><button class="admin-logout" id="logoutBtn" type="button">Sign out</button></div>
+        <form id="projectForm" class="admin-form">
+          <input id="projectId" type="hidden">
+          <label>Project title<input id="projectTitle" maxlength="120" required></label>
+          <div class="admin-fields"><label>Category<select id="projectType" required><option>Videography</option><option>Photography</option><option>Video Editing</option><option>Motion Graphics</option></select></label><label>Year<input id="projectYear" maxlength="4" value="2026" required></label></div>
+          <label>Cover image<input id="projectImage" type="file" accept="image/*"><small>Choose an image for the project card. When editing, leave blank to keep the current image.</small></label>
+          <label>Video URL (optional)<input id="projectVideo" type="url" placeholder="YouTube, Vimeo or direct MP4 URL"></label>
+          <div class="admin-actions"><button class="admin-submit" type="submit" id="saveProject">Save project</button><button class="admin-logout" type="button" id="cancelEdit">Clear form</button></div>
+          <p class="admin-status" id="saveStatus" role="status"></p>
+        </form>
+        <div class="admin-list-head">YOUR PROJECTS</div><div id="adminProjectList" class="admin-project-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Project video"><div class="modal-inner"><button class="close" id="closeModal" aria-label="Close video">✕</button><div class="modal-content" id="modalContent"></div></div></div>
+
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    /*
+      Supabase-powered owner dashboard. Public projects are loaded from Supabase.
+      image: put the thumbnail inside assets/ and use "assets/your-photo.jpg"
+      video: YouTube/Vimeo URL OR a direct MP4 path such as "assets/my-film.mp4"
+      type: Videography | Photography | Video Editing | Motion Graphics
+      For a photo-only project, leave video as an empty string.
+    */
+    let projects = [];
+    let supabaseClient = null;
+    let editingImageUrl = "";
+    const SUPABASE_URL = window.WG_SUPABASE_URL || "https://loxxnzpwpgcaogldxnaz.supabase.co";
+    const SUPABASE_KEY = window.WG_SUPABASE_KEY || "sb_publishable_GN7rVv5UiQME_tecfZ3hfw_bkpYEzuW";
+    const grid=document.getElementById("projectGrid");
+    const adminBackdrop=document.getElementById("adminBackdrop");
+    const authArea=document.getElementById("authArea");
+    const managerArea=document.getElementById("managerArea");
+    const loginStatus=document.getElementById("loginStatus");
+    const saveStatus=document.getElementById("saveStatus");
+    const safe=(v="")=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    function setStatus(el,msg,isError=false){el.textContent=msg;el.style.color=isError?"#b33b32":"#39734a"}
+    function initSupabase(){
+      if(!window.supabase?.createClient){setStatus(loginStatus,"Could not load Supabase library. Refresh the page and try again.",true);return false}
+      supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);return true;
+    }
+    async function loadProjects(){
+      if(!supabaseClient)return;
+      const {data,error}=await supabaseClient.from("portfolio_projects").select("id,title,type,year,image_url,video_url,created_at").order("created_at",{ascending:false});
+      if(error){console.error(error);grid.innerHTML='<p class="project-empty">Projects could not be loaded. Please refresh the page.</p>';return}
+      projects=(data||[]).map(p=>({id:p.id,title:p.title,type:p.type,year:p.year,image:p.image_url,video:p.video_url||""}));
+      render(document.querySelector(".filter.active")?.dataset.filter||"All");
+      if(!managerArea.hidden)renderAdminList();
+    }
+    function videoEmbed(url){
+      if(!url)return "";
+      const yt=url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&?/]+)/);
+      if(yt)return `<iframe src="https://www.youtube.com/embed/${yt[1]}?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+      const vm=url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+      if(vm)return `<iframe src="https://player.vimeo.com/video/${vm[1]}?autoplay=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+      return `<video src="${url}" controls autoplay playsinline></video>`;
+    }
+    function render(filter="All"){
+      grid.innerHTML="";
+      const shown=projects.filter(p=>filter==="All"||p.type===filter);
+      if(!shown.length){grid.innerHTML='<p class="project-empty">No projects added yet. New work will appear here.</p>';return}
+      shown.forEach(p=>{
+        const el=document.createElement("article");el.className="project reveal";
+        el.innerHTML=`<div class="thumb"><img src="${safe(p.image)}" alt="${safe(p.title)}" loading="lazy">${p.video?'<span class="play">▶</span>':''}</div><div class="project-meta"><div><div class="project-name">${safe(p.title)}</div><div class="project-type">${safe(p.type)}</div></div><div class="project-year">${safe(p.year)}</div></div>`;
+        if(p.video)el.addEventListener("click",()=>openVideo(p.video));
+        grid.appendChild(el);
+      });
+      observeReveals();
+    }
+    const modal=document.getElementById("modal"),modalContent=document.getElementById("modalContent");
+    function openVideo(url){modalContent.innerHTML=videoEmbed(url);modal.classList.add("open");document.body.style.overflow="hidden"}
+    function closeVideo(){modal.classList.remove("open");modalContent.innerHTML="";document.body.style.overflow=""}
+    document.getElementById("closeModal").addEventListener("click",closeVideo);
+    modal.addEventListener("click",e=>{if(e.target===modal)closeVideo()});
+    document.addEventListener("keydown",e=>{if(e.key==="Escape")closeVideo()});
+    document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("button[data-filter]");if(!b)return;document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");render(b.dataset.filter)});
+    let observer;
+    function observeReveals(){if(observer)observer.disconnect();observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}}),{threshold:.12});document.querySelectorAll(".reveal:not(.visible)").forEach(el=>observer.observe(el))}
+    document.getElementById("year").textContent=new Date().getFullYear();
+    document.getElementById("adminOpen").addEventListener("click",async()=>{
+      adminBackdrop.classList.add("open");adminBackdrop.setAttribute("aria-hidden","false");
+      if(!supabaseClient)initSupabase();
+      if(!supabaseClient)return;
+      const {data:{session}}=await supabaseClient.auth.getSession();
+      if(session){showManager(session.user);await loadProjects()}else{authArea.hidden=false;managerArea.hidden=true;}
+    });
+    function closeAdmin(){adminBackdrop.classList.remove("open");adminBackdrop.setAttribute("aria-hidden","true")}
+    document.getElementById("adminClose").addEventListener("click",closeAdmin);
+    adminBackdrop.addEventListener("click",e=>{if(e.target===adminBackdrop)closeAdmin()});
+    function showManager(user){authArea.hidden=true;managerArea.hidden=false;document.getElementById("ownerEmail").textContent=user.email||"Owner"}
+    document.getElementById("loginForm").addEventListener("submit",async e=>{
+      e.preventDefault();if(!supabaseClient&&!initSupabase())return;
+      setStatus(loginStatus,"Signing in…");
+      const {data,error}=await supabaseClient.auth.signInWithPassword({email:document.getElementById("loginEmail").value.trim(),password:document.getElementById("loginPassword").value});
+      if(error){setStatus(loginStatus,error.message,true);return}
+      document.getElementById("loginPassword").value="";showManager(data.user);await loadProjects();
+    });
+    document.getElementById("logoutBtn").addEventListener("click",async()=>{await supabaseClient.auth.signOut();managerArea.hidden=true;authArea.hidden=false;setStatus(loginStatus,"Signed out.")});
+    function clearProjectForm(){document.getElementById("projectForm").reset();document.getElementById("projectId").value="";document.getElementById("projectYear").value=new Date().getFullYear();editingImageUrl="";document.getElementById("saveProject").textContent="Save project";setStatus(saveStatus,"")}
+    document.getElementById("cancelEdit").addEventListener("click",clearProjectForm);
+    function renderAdminList(){
+      const list=document.getElementById("adminProjectList");
+      list.innerHTML=projects.map(p=>`<div class="admin-project-row"><div><strong>${safe(p.title)}</strong><small>${safe(p.type)} · ${safe(p.year)}</small></div><div style="display:flex;gap:6px"><button type="button" data-edit="${safe(p.id)}">Edit</button><button class="delete" type="button" data-delete="${safe(p.id)}">Delete</button></div></div>`).join("")||'<p class="admin-help">No projects yet. Add your first project above.</p>';
+      list.querySelectorAll("[data-edit]").forEach(b=>b.addEventListener("click",()=>{const p=projects.find(x=>x.id===b.dataset.edit);if(!p)return;document.getElementById("projectId").value=p.id;document.getElementById("projectTitle").value=p.title;document.getElementById("projectType").value=p.type;document.getElementById("projectYear").value=p.year;document.getElementById("projectVideo").value=p.video||"";editingImageUrl=p.image;document.getElementById("saveProject").textContent="Update project";setStatus(saveStatus,"Editing: "+p.title);document.getElementById("projectForm").scrollIntoView({behavior:"smooth",block:"start"})}));
+      list.querySelectorAll("[data-delete]").forEach(b=>b.addEventListener("click",async()=>{if(!confirm("Delete this portfolio project?"))return;const p=projects.find(x=>x.id===b.dataset.delete);const {error}=await supabaseClient.from("portfolio_projects").delete().eq("id",p.id);if(error){setStatus(saveStatus,error.message,true);return}if(p?.image){const marker="/storage/v1/object/public/portfolio-media/";const at=p.image.indexOf(marker);if(at>=0){const path=decodeURIComponent(p.image.slice(at+marker.length));await supabaseClient.storage.from("portfolio-media").remove([path])}}await loadProjects();setStatus(saveStatus,"Project deleted.")}));
+    }
+    document.getElementById("projectForm").addEventListener("submit",async e=>{
+      e.preventDefault();if(!supabaseClient)return;
+      const id=document.getElementById("projectId").value;const file=document.getElementById("projectImage").files[0];let imageUrl=editingImageUrl;
+      if(file){if(!file.type.startsWith("image/")){setStatus(saveStatus,"Please choose an image file.",true);return}setStatus(saveStatus,"Uploading cover image…");const ext=(file.name.split(".").pop()||"jpg").replace(/[^a-z0-9]/gi,"").toLowerCase()||"jpg";const path=`${crypto.randomUUID()}.${ext}`;const {error:upErr}=await supabaseClient.storage.from("portfolio-media").upload(path,file,{cacheControl:"3600",upsert:false});if(upErr){setStatus(saveStatus,upErr.message,true);return}imageUrl=supabaseClient.storage.from("portfolio-media").getPublicUrl(path).data.publicUrl}
+      if(!imageUrl){setStatus(saveStatus,"Please select a cover image.",true);return}
+      const payload={title:document.getElementById("projectTitle").value.trim(),type:document.getElementById("projectType").value,year:document.getElementById("projectYear").value.trim(),image_url:imageUrl,video_url:document.getElementById("projectVideo").value.trim()||null};
+      setStatus(saveStatus,"Saving project…");let result=id?await supabaseClient.from("portfolio_projects").update(payload).eq("id",id):await supabaseClient.from("portfolio_projects").insert(payload);
+      if(result.error){setStatus(saveStatus,result.error.message,true);return}
+      clearProjectForm();await loadProjects();setStatus(saveStatus,id?"Project updated successfully.":"Project added successfully.");
+    });
+    if(initSupabase())loadProjects();
+    observeReveals();
+  </script>
+</body>
+</html>
